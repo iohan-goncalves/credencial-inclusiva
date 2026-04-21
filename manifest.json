@@ -1,0 +1,25 @@
+{
+  "name": "Portal da Credencial Inclusiva",
+  "short_name": "Credencial Inclusiva",
+  "description": "Projeto de Extensão — Portal Digital para credencial de estacionamento inclusiva em Caxias do Sul. Pesquisa acadêmica da Universidade Cruzeiro do Sul.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#18E299",
+  "orientation": "portrait-primary",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

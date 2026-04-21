@@ -1,0 +1,119 @@
+# netlify.toml — Portal da Credencial Inclusiva
+# Projeto de Extensão — Universidade Cruzeiro do Sul
+# Configuração de deploy estático, redirecionamentos, segurança e cache.
+
+[build]
+  command = ""
+  publish = "."
+
+# ===================================================================
+# 1. REDIRECIONAMENTOS PARA LINKS EXTERNOS (Google Forms)
+# ===================================================================
+[[redirects]]
+  from = "/pesquisa"
+  to = "https://docs.google.com/forms/d/e/1FAIpQLScZOnKgNUUkiphH1QvYf7l9EiFqVVxiXgaYr2sBeWFC4e7oCA/viewform?usp=header"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/form"
+  to = "https://docs.google.com/forms/d/e/1FAIpQLScZOnKgNUUkiphH1QvYf7l9EiFqVVxiXgaYr2sBeWFC4e7oCA/viewform?usp=header"
+  status = 302
+  force = true
+
+# ===================================================================
+# 2. REDIRECIONAMENTOS PARA PDFs (Google Drive)
+# ===================================================================
+[[redirects]]
+  from = "/projeto-extensao"
+  to = "https://drive.google.com/file/d/1FcMEEl4QaeCxHPyxmtFpEa8Temh_acMh/view?usp=sharing"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/exposicao"
+  to = "https://drive.google.com/file/d/1dTp0rrRMBVkwrsTFj2KOk2KsojwLt_lk/view?usp=sharing"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/embasamento"
+  to = "https://drive.google.com/file/d/1rau-XkYVrRQG6NE-OfaNR5G5EjjKqDIc/view?usp=sharing"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/pl"
+  to = "https://drive.google.com/file/d/1TXqsVs4-grr1jIlka5f8R6uVU2cofV3g/view?usp=sharing"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/responsabilidades"
+  to = "https://drive.google.com/file/d/10jPmdlC1NmipTJ92HbDShve4mow6Tfbx/view?usp=sharing"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/indicacao"
+  to = "https://drive.google.com/file/d/1MxMM2c5mQk4IB52cWaLeP8gxaOB7WrsT/view?usp=sharing"
+  status = 302
+  force = true
+
+# ===================================================================
+# 3. CLEAN URLS PARA PÁGINAS HTML (storie e carrossel)
+# ===================================================================
+[[redirects]]
+  from = "/storie"
+  to = "/storie.html"
+  status = 200
+
+[[redirects]]
+  from = "/carrossel"
+  to = "/carrossel.html"
+  status = 200
+
+# ===================================================================
+# 4. FALLBACK PARA SPA (Single Page Application behavior)
+# ===================================================================
+# Só ative se realmente precisar. Para site estático, é melhor comentar.
+# [[redirects]]
+#   from = "/*"
+#   to = "/404.html"
+#   status = 404
+
+# ===================================================================
+# 5. CABEÇALHOS DE SEGURANÇA
+# ===================================================================
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    # CSP já está no HTML via meta tag. Não duplicar aqui para evitar conflitos.
+
+# ===================================================================
+# 6. CACHE PARA ARQUIVOS ESTÁTICOS
+# ===================================================================
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.pdf"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+    Content-Disposition = "inline"

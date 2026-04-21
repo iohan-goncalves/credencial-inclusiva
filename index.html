@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal da Credencial Inclusiva — Caxias do Sul</title>
+    <meta name="description"
+        content="Projeto de Extensão CST em Segurança no Trânsito — Universidade Cruzeiro do Sul. Portal Digital da Credencial Inclusiva." />
+
+    <!-- Preconnect para fontes (performance) -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+    <!-- Content Security Policy (CSP) -->
+    <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               script-src 'self' https://unpkg.com 'unsafe-inline';
+               style-src 'self' https://api.fontshare.com 'unsafe-inline';
+               font-src 'self' https://api.fontshare.com;
+               img-src 'self' data:;
+               connect-src 'self';">
+
+    <!-- Open Graph (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:title" content="Portal da Credencial Inclusiva — Caxias do Sul">
+    <meta property="og:description" content="Projeto de Extensão sobre credencial de estacionamento digital, gratuita e inclusiva. Participe da pesquisa.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://credencialinclusiva.netlify.app">
+    <meta property="og:image" content="https://credencialinclusiva.netlify.app/img/og-image.png">
+
+    <!-- Twitter/X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Portal da Credencial Inclusiva — Caxias do Sul">
+    <meta name="twitter:description" content="Projeto de Extensão sobre credencial de estacionamento digital, gratuita e inclusiva.">
+
+    <!-- Theme color (barra do navegador mobile) -->
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Favicon e PWA -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <!-- Skip Navigation Link -->
+    <a href="#main" class="skip-link">Ir para o conteúdo principal</a>
+
+    <!-- MODAL aviso acadêmico — abre na carga -->
+    <div id="modal-aviso" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo"
+        aria-hidden="true">
+        <div class="modal__backdrop"></div>
+        <div class="modal__box" tabindex="-1">
+            <div class="modal__icon">⚠️</div>
+            <h2 id="modal-titulo" class="modal__title">Aviso Importante sobre este Projeto</h2>
+            <p class="modal__text">
+                Esta página apresenta uma <strong>proposta de extensão universitária</strong> desenvolvida como Projeto
+                de Extensão da Universidade Cruzeiro do Sul — CST em Segurança no Trânsito — RS, sob orientação do
+                <strong>Prof. Manuel Everaldo da Silva</strong>. Acadêmico responsável: <strong>Iohan
+                    Gonçalves</strong>.
+            </p>
+            <p class="modal__text">
+                A proposta é apresentada à Câmara Municipal de Caxias do Sul, em especial à <strong>Frente Parlamentar
+                    de Conscientização e Defesa dos Direitos dos Autistas e Portadores de Doenças Raras</strong>, como
+                sugestão formal. Tal apresentação, porém, <strong>não garante protocolo, acolhimento ou
+                    aprovação</strong>. Caso avance, o texto poderá ser modificado pelo Legislativo e/ou Executivo
+                Municipal.
+            </p>
+            <p class="modal__text">
+                Este projeto <strong>não tem vínculo oficial</strong> com a Prefeitura Municipal de Caxias do Sul ou com
+                a Câmara Municipal.
+            </p>
+            <div class="modal__footer">
+                <p class="modal__disclaimer">Ao continuar, você confirma que leu e compreendeu a natureza acadêmica
+                    desta proposta.</p>
+                <button id="modal-confirmar" class="btn btn--primary">
+                    <i data-lucide="check" style="width:16px;height:16px" aria-hidden="true"></i>
+                    Entendi, continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOPBAR Abril Azul -->
+    <div class="topbar" aria-live="polite">
+        Abril Azul 2026 — Autismo e Humanidade: Toda Vida Tem Valor | #RESPECTRO
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <a href="#" class="logo" aria-label="Portal da Credencial Inclusiva — início">
+                    Portal da Credencial Inclusiva
+                </a>
+                <nav aria-label="Navegação principal">
+                    <a href="#pesquisa" class="btn btn--primary" aria-label="Ir para a seção de pesquisa">
+                        <i data-lucide="clipboard-list" style="width:16px;height:16px" aria-hidden="true"></i>
+                        <span class="btn-label">Pesquisa</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+
+        <!-- BLOCO 2 — HERO -->
+        <section class="hero" aria-labelledby="hero-titulo">
+            <div class="container">
+                <div class="hero__grid">
+
+                    <div>
+                        <div class="hero__badge-pill">
+                            <span class="hero__badge-dot"></span>
+                            Trabalho Acadêmico — Universidade Cruzeiro do Sul
+                        </div>
+                        <h1 id="hero-titulo" class="hero__title">
+                            Este é um trabalho acadêmico da <em>Universidade Cruzeiro do Sul</em>
+                        </h1>
+                        <p class="hero__subtitle">
+                            Projeto de Extensão do Curso Superior de Tecnologia em Segurança no Trânsito — pesquisa e
+                            diagnóstico conduzidos pelo acadêmico <strong>Iohan Gonçalves</strong>, sob orientação do
+                            <strong>Prof. Manuel Everaldo da Silva</strong>.
+                        </p>
+                        <p class="hero__text">
+                            O sistema atual de estacionamento em Caxias do Sul ignora que a deficiência nem sempre é
+                            visível. Ao exigir comparecimento presencial e cobrar taxas de quem já luta por
+                            acessibilidade, o Estado impõe uma barreira que adoece o cidadão antes mesmo de ele chegar
+                            ao serviço de saúde. Este projeto propõe o <strong>Portal Digital da Credencial
+                                Inclusiva</strong> — uma solução 100% online para que o direito à cidade não custe a
+                            saúde de ninguém.
+                        </p>
+                        <div class="hero__actions">
+                            <a href="https://docs.google.com/forms/d/e/1FAIpQLScZOnKgNUUkiphH1QvYf7l9EiFqVVxiXgaYr2sBeWFC4e7oCA/viewform?usp=header" class="btn btn--primary">
+                                Participar da Pesquisa
+                            </a>
+                            <a href="#documentos" class="btn btn--outline">
+                                Ver Documentos
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero__cards">
+                        <div class="hero__card fade-in">
+                            <div class="hero__card-icon" aria-hidden="true">
+                                <i data-lucide="scroll-text" style="width:22px;height:22px"></i>
+                            </div>
+                            <div class="hero__card-text">
+                                <h2>Proposta Legislativa</h2>
+                                <p>Minuta de PL para credencial digital, gratuita e isenção de 4h no rotativo.</p>
+                            </div>
+                        </div>
+                        <div class="hero__card fade-in">
+                            <div class="hero__card-icon" aria-hidden="true">
+                                <i data-lucide="accessibility" style="width:22px;height:22px"></i>
+                            </div>
+                            <div class="hero__card-text">
+                                <h2>Frente em Acessibilidade e Direitos Digitais</h2>
+                                <p>Apresentado à Frente Parlamentar de Direitos dos Autistas na Câmara Municipal.</p>
+                            </div>
+                        </div>
+                        <div class="hero__card fade-in">
+                            <div class="hero__card-icon" aria-hidden="true">
+                                <i data-lucide="users" style="width:22px;height:22px"></i>
+                            </div>
+                            <div class="hero__card-text">
+                                <h2>Nada sobre nós, sem nós</h2>
+                                <p>Dados coletados com quem vive na pele as barreiras que queremos eliminar.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCO 3 — ODS -->
+        <section class="section section--alt" aria-labelledby="ods-titulo">
+            <div class="container">
+                <div class="section__header">
+                    <span class="section__label">Agenda 2030</span>
+                    <h2 id="ods-titulo" class="section__heading">Objetivos de Desenvolvimento Sustentável</h2>
+                    <p class="section__subheading">O projeto conecta mobilidade urbana, saúde mental e clima em três ODS
+                        da Agenda 2030 da ONU.</p>
+                </div>
+                <div class="ods__grid">
+                    <article class="ods__card fade-in" aria-label="ODS 3 — Saúde e Bem-Estar">
+                        <div class="ods__card-img-wrap" aria-hidden="true">
+                            <img src="img/ods-3.png" alt="Ícone oficial ODS 3 — Saúde e Bem-Estar da ONU" width="400" height="140"
+                                loading="lazy"
+                                onerror="this.parentElement.style.background='#4c9a2a';this.parentElement.innerHTML='<span aria-hidden=\'true\' style=\'color:#fff;font-size:3.5rem;font-family:serif;font-weight:800;padding:1rem 3rem\'>3</span>'" />
+                        </div>
+                        <div class="ods__card-body">
+                            <span class="ods__badge ods__badge--3">ODS 3</span>
+                            <h3 class="ods__card-title">Saúde e Bem-Estar</h3>
+                            <p class="ods__card-text">Tratamos o trânsito como um determinante social de saúde.
+                                Facilitar o estacionamento e ampliar a isenção para 4 horas no rotativo reduz o estresse
+                                sensorial e garante que o tempo de terapia seja respeitado, não interrompido pelo
+                                parquímetro.</p>
+                        </div>
+                    </article>
+                    <article class="ods__card fade-in" aria-label="ODS 4 — Educação de Qualidade">
+                        <div class="ods__card-img-wrap" aria-hidden="true">
+                            <img src="img/ods-4.png" alt="Ícone oficial ODS 4 — Educação de Qualidade da ONU" width="400" height="140"
+                                loading="lazy"
+                                onerror="this.parentElement.style.background='#c5192d';this.parentElement.innerHTML='<span aria-hidden=\'true\' style=\'color:#fff;font-size:3.5rem;font-family:serif;font-weight:800;padding:1rem 3rem\'>4</span>'" />
+                        </div>
+                        <div class="ods__card-body">
+                            <span class="ods__badge ods__badge--4">ODS 4</span>
+                            <h3 class="ods__card-title">Educação de Qualidade</h3>
+                            <p class="ods__card-text">A jornada escolar começa na vaga de estacionamento. Reduzimos as
+                                barreiras que afastam estudantes com TEA ou Síndrome de Down das escolas e centros de
+                                reabilitação, garantindo o direito à permanência — não apenas à matrícula.</p>
+                        </div>
+                    </article>
+                    <article class="ods__card fade-in" aria-label="ODS 13 — Ação Contra a Mudança do Clima">
+                        <div class="ods__card-img-wrap" aria-hidden="true">
+                            <img src="img/ods-13.png" alt="Ícone oficial ODS 13 — Ação Contra a Mudança do Clima da ONU" width="400"
+                                height="140" loading="lazy"
+                                onerror="this.parentElement.style.background='#3f7e44';this.parentElement.innerHTML='<span aria-hidden=\'true\' style=\'color:#fff;font-size:3.5rem;font-family:serif;font-weight:800;padding:1rem 3rem\'>13</span>'" />
+                        </div>
+                        <div class="ods__card-body">
+                            <span class="ods__badge ods__badge--13">ODS 13</span>
+                            <h3 class="ods__card-title">Ação Contra a Mudança do Clima</h3>
+                            <p class="ods__card-text">A inclusão também é sustentável. Ao digitalizar a emissão da
+                                credencial, eliminamos milhares de deslocamentos motorizados desnecessários, reduzindo a
+                                pegada de carbono da gestão pública de Caxias do Sul.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCO 4 — PESQUISA -->
+        <section class="pesquisa" id="pesquisa" aria-labelledby="pesquisa-titulo">
+            <div class="container--narrow" style="position:relative;z-index:1;text-align:center">
+                <div class="pesquisa__icon" aria-hidden="true">
+                    <i data-lucide="heart-handshake" style="width:28px;height:28px"></i>
+                </div>
+                <h2 id="pesquisa-titulo" class="pesquisa__title">Nada sobre nós, sem nós.</h2>
+                <p class="pesquisa__text">
+                    Esta pesquisa é o coração científico do projeto. Priorizamos ouvir quem vive na pele as barreiras
+                    que queremos eliminar — pessoas autistas, com Síndrome de Down, PcD, idosos, gestantes e pessoas com
+                    obesidade. Nenhuma política pública deveria ser construída sem a voz de quem sente as consequências
+                    da burocracia. Se você já enfrentou uma fila inacessível, uma taxa injusta ou uma vaga esburacada,
+                    sua experiência é a base para mudarmos as regras do trânsito em Caxias do Sul. A comunidade em geral
+                    também pode e deve participar.
+                </p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLScZOnKgNUUkiphH1QvYf7l9EiFqVVxiXgaYr2sBeWFC4e7oCA/viewform?usp=header" class="btn btn--primary btn--lg btn--full-mobile" target="_blank" rel="noopener noreferrer">
+                    <i data-lucide="clipboard-list" style="width:18px;height:18px" aria-hidden="true"></i>
+                    Responder à Pesquisa Agora
+                </a>
+            </div>
+        </section>
+
+        <!-- BLOCO 5 — DOCUMENTOS cards detalhados -->
+        <section class="section" id="documentos" aria-labelledby="docs-titulo">
+            <div class="container">
+                <div class="section__header">
+                    <span class="section__label">Documentação</span>
+                    <h2 id="docs-titulo" class="section__heading">Documentos do Projeto</h2>
+                    <p class="section__subheading">Acesse os documentos que fundamentam a proposta, da análise técnica
+                        ao texto de lei articulado.</p>
+                </div>
+                <div class="docs__grid">
+
+                    <!-- Card 1 -->
+                    <article class="card-doc fade-in" aria-labelledby="doc-1-title">
+                        <div class="card-doc__header">
+                            <div class="card-doc__icon" aria-hidden="true">
+                                <i data-lucide="book-open" style="width:22px;height:22px"></i>
+                            </div>
+                            <div>
+                                <p class="card-doc__tag">Documento 01</p>
+                                <h3 id="doc-1-title" class="card-doc__title">Projeto de Extensão</h3>
+                            </div>
+                        </div>
+                        <p class="card-doc__desc">O diagnóstico acadêmico que conecta o trânsito à saúde mental e Agenda
+                            2030, fundamentando a proposta com dados e referências científicas.</p>
+                        <div class="card-doc__chips">
+                            <span class="card-doc__chip">Saúde Mental</span>
+                            <span class="card-doc__chip">Mobilidade Urbana</span>
+                            <span class="card-doc__chip">ODS</span>
+                        </div>
+                        <dl class="card-doc__meta">
+                            <div class="card-doc__meta-item">
+                                <dt>Formato</dt>
+                                <dd>PDF</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Páginas</dt>
+                                <dd>15</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Autor</dt>
+                                <dd>Iohan</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Ano</dt>
+                                <dd>2026</dd>
+                            </div>
+                        </dl>
+                        <a href="https://drive.google.com/file/d/1FcMEEl4QaeCxHPyxmtFpEa8Temh_acMh/view?usp=sharing" class="card-doc__btn" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="download" style="width:16px;height:16px" aria-hidden="true"></i>
+                            Baixar Projeto de Extensão
+                        </a>
+                    </article>
+
+                    <!-- Card 2 -->
+                    <article class="card-doc fade-in" aria-labelledby="doc-2-title">
+                        <div class="card-doc__header">
+                            <div class="card-doc__icon" aria-hidden="true">
+                                <i data-lucide="file-heart" style="width:22px;height:22px"></i>
+                            </div>
+                            <div>
+                                <p class="card-doc__tag">Documento 02</p>
+                                <h3 id="doc-2-title" class="card-doc__title">Exposição de Motivos</h3>
+                            </div>
+                        </div>
+                        <p class="card-doc__desc">A justificativa política e humana que demonstra por que Caxias do Sul
+                            precisa desta mudança, endereçada ao Poder Legislativo Municipal.</p>
+                        <div class="card-doc__chips">
+                            <span class="card-doc__chip">Justificativa</span>
+                            <span class="card-doc__chip">Câmara Municipal</span>
+                        </div>
+                        <dl class="card-doc__meta">
+                            <div class="card-doc__meta-item">
+                                <dt>Formato</dt>
+                                <dd>PDF</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Páginas</dt>
+                                <dd>10</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Autor</dt>
+                                <dd>Iohan</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Ano</dt>
+                                <dd>2026</dd>
+                            </div>
+                        </dl>
+                        <a href="https://drive.google.com/file/d/1dTp0rrRMBVkwrsTFj2KOk2KsojwLt_lk/view?usp=sharing" class="card-doc__btn" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="download" style="width:16px;height:16px" aria-hidden="true"></i>
+                            Baixar Exposição de Motivos
+                        </a>
+                    </article>
+
+                    <!-- Card 3 -->
+                    <article class="card-doc fade-in" aria-labelledby="doc-3-title">
+                        <div class="card-doc__header">
+                            <div class="card-doc__icon" aria-hidden="true">
+                                <i data-lucide="scale" style="width:22px;height:22px"></i>
+                            </div>
+                            <div>
+                                <p class="card-doc__tag">Documento 03</p>
+                                <h3 id="doc-3-title" class="card-doc__title">Embasamento Legal</h3>
+                            </div>
+                        </div>
+                        <p class="card-doc__desc">A base jurídica nacional e internacional que sustenta a proposta,
+                            referenciando CTB, Lei de Mobilidade, CRPD, ABNT NBR 9050 e legislação municipal.</p>
+                        <div class="card-doc__chips">
+                            <span class="card-doc__chip">Jurídico</span>
+                            <span class="card-doc__chip">Legislação</span>
+                            <span class="card-doc__chip">Conformidade</span>
+                        </div>
+                        <dl class="card-doc__meta">
+                            <div class="card-doc__meta-item">
+                                <dt>Formato</dt>
+                                <dd>PDF</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Páginas</dt>
+                                <dd>8</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Autor</dt>
+                                <dd>Iohan</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Ano</dt>
+                                <dd>2026</dd>
+                            </div>
+                        </dl>
+                        <a href="https://drive.google.com/file/d/1rau-XkYVrRQG6NE-OfaNR5G5EjjKqDIc/view?usp=sharing" class="card-doc__btn" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="download" style="width:16px;height:16px" aria-hidden="true"></i>
+                            Baixar Embasamento Legal
+                        </a>
+                    </article>
+
+                    <!-- Card 4 -->
+                    <article class="card-doc fade-in" aria-labelledby="doc-4-title">
+                        <div class="card-doc__header">
+                            <div class="card-doc__icon" aria-hidden="true">
+                                <i data-lucide="scroll" style="width:22px;height:22px"></i>
+                            </div>
+                            <div>
+                                <p class="card-doc__tag">Documento 04</p>
+                                <h3 id="doc-4-title" class="card-doc__title">Projeto de Lei</h3>
+                            </div>
+                        </div>
+                        <p class="card-doc__desc">O texto articulado que transforma empatia em norma jurídica —
+                            credencial digital, gratuita, isenção de 4h no rotativo e Digitalização do Sistema.</p>
+                        <div class="card-doc__chips">
+                            <span class="card-doc__chip">Jurídico</span>
+                            <span class="card-doc__chip">Fiscalização</span>
+                            <span class="card-doc__chip">Digital</span>
+                        </div>
+                        <dl class="card-doc__meta">
+                            <div class="card-doc__meta-item">
+                                <dt>Formato</dt>
+                                <dd>PDF</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Páginas</dt>
+                                <dd>13</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Autor</dt>
+                                <dd>Iohan</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Poder</dt>
+                                <dd>Câmara Municipal</dd>
+                            </div>
+                        </dl>
+                        <a href="https://drive.google.com/file/d/1TXqsVs4-grr1jIlka5f8R6uVU2cofV3g/view?usp=sharing" class="card-doc__btn" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="download" style="width:16px;height:16px" aria-hidden="true"></i>
+                            Baixar Projeto de Lei
+                        </a>
+                    </article>
+
+                    <!-- Card 5 -->
+                    <article class="card-doc fade-in" aria-labelledby="doc-5-title">
+                        <div class="card-doc__header">
+                            <div class="card-doc__icon" aria-hidden="true">
+                                <i data-lucide="layout-grid" style="width:22px;height:22px"></i>
+                            </div>
+                            <div>
+                                <p class="card-doc__tag">Documento 05</p>
+                                <h3 id="doc-5-title" class="card-doc__title">Mapa de Responsabilidades</h3>
+                            </div>
+                        </div>
+                        <p class="card-doc__desc">A matriz que define quem faz o quê na prefeitura para que a vaga
+                            especial funcione — setores, competências, prazos e fluxo de aprovação.</p>
+                        <div class="card-doc__chips">
+                            <span class="card-doc__chip">Gestão</span>
+                            <span class="card-doc__chip">Competências</span>
+                            <span class="card-doc__chip">Fiscalização</span>
+                        </div>
+                        <dl class="card-doc__meta">
+                            <div class="card-doc__meta-item">
+                                <dt>Formato</dt>
+                                <dd>PDF</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Páginas</dt>
+                                <dd>6</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Autor</dt>
+                                <dd>Iohan</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Ano</dt>
+                                <dd>2026</dd>
+                            </div>
+                        </dl>
+                        <a href="https://drive.google.com/file/d/10jPmdlC1NmipTJ92HbDShve4mow6Tfbx/view?usp=sharing" class="card-doc__btn" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="download" style="width:16px;height:16px" aria-hidden="true"></i>
+                            Baixar Mapa de Responsabilidades
+                        </a>
+                    </article>
+
+                    <!-- Card 6 -->
+                    <article class="card-doc fade-in" aria-labelledby="doc-6-title">
+                        <div class="card-doc__header">
+                            <div class="card-doc__icon" aria-hidden="true">
+                                <i data-lucide="landmark" style="width:22px;height:22px"></i>
+                            </div>
+                            <div>
+                                <p class="card-doc__tag">Documento 06</p>
+                                <h3 id="doc-6-title" class="card-doc__title">Indicação Legislativa</h3>
+                            </div>
+                        </div>
+                        <p class="card-doc__desc">O documento oficial que entrega esta solução pronta ao Poder
+                            Executivo, solicitando a implementação do Portal Digital da Credencial Inclusiva.</p>
+                        <div class="card-doc__chips">
+                            <span class="card-doc__chip">Jurídico</span>
+                            <span class="card-doc__chip">Legislação</span>
+                            <span class="card-doc__chip">Conformidade</span>
+                        </div>
+                        <dl class="card-doc__meta">
+                            <div class="card-doc__meta-item">
+                                <dt>Formato</dt>
+                                <dd>PDF</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Páginas</dt>
+                                <dd>4</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Autor</dt>
+                                <dd>Iohan</dd>
+                            </div>
+                            <div class="card-doc__meta-item">
+                                <dt>Poder</dt>
+                                <dd>Câmara Municipal</dd>
+                            </div>
+                        </dl>
+                        <a href="https://drive.google.com/file/d/1MxMM2c5mQk4IB52cWaLeP8gxaOB7WrsT/view?usp=sharing" class="card-doc__btn" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="download" style="width:16px;height:16px" aria-hidden="true"></i>
+                            Baixar Indicação Legislativa
+                        </a>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- DIVULGAÇÃO -->
+        <section class="divulgacao" aria-labelledby="divulg-titulo">
+            <div class="container">
+                <div class="divulgacao__inner">
+                    <div class="divulgacao__icon" role="img" aria-label="Ícone de megafone">📢</div>
+                    <div>
+                        <h2 id="divulg-titulo" class="divulgacao__titulo">Material de Divulgação</h2>
+                        <p class="divulgacao__texto">
+                            Quer ajudar a tornar o Portal da Credencial Inclusiva mais conhecido e chegar a quem mais
+                            precisa? Quanto mais vozes respondendo ao questionário, mais forte o argumento técnico e
+                            político para que a proposta avance na Câmara Municipal. Compartilhe com famílias,
+                            profissionais da rede de saúde, educadores e associações que apoiam pessoas com deficiência
+                            ou TEA.
+                        </p>
+                        <div class="divulgacao__botoes">
+                            <a href="storie.html" class="btn btn--terra btn--lg" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="image" style="width:18px;height:18px" aria-hidden="true"></i>
+                                Ver modelo de Story
+                            </a>
+                            <a href="carrossel.html" class="btn btn--ghost btn--lg" target="_blank" rel="noopener noreferrer">
+                                <i data-lucide="link" style="width:18px;height:18px" aria-hidden="true"></i>
+                                Ver link para feed
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- AVISO ACADÊMICO -->
+        <aside class="aviso" aria-labelledby="aviso-titulo">
+            <div class="container">
+                <div class="aviso__inner">
+                    <div class="aviso__icon" role="img" aria-label="Ícone de prancheta">📋</div>
+                    <div>
+                        <h2 id="aviso-titulo" class="aviso__titulo">Aviso importante sobre a natureza do projeto</h2>
+                        <p class="aviso__texto">
+                            Esta página apresenta uma proposta de extensão universitária desenvolvida como Projeto de
+                            Extensão da Universidade Cruzeiro do Sul — CST em Segurança no Trânsito — RS, sob orientação
+                            do Prof. Manuel Everaldo da Silva. Acadêmico responsável: Iohan Gonçalves.
+                        </p>
+                        <p class="aviso__texto">
+                            A proposta é apresentada à Câmara Municipal de Caxias do Sul, em especial à Frente
+                            Parlamentar de Conscientização e Defesa dos Direitos dos Autistas e Portadores de Doenças
+                            Raras, como sugestão formal. Tal apresentação, porém, não garante protocolo, acolhimento ou
+                            aprovação. Caso avance, o texto poderá ser modificado pelo Legislativo e/ou Executivo
+                            Municipal.
+                        </p>
+                        <p class="aviso__rodape">
+                            Este projeto integra as atividades de extensão universitária e <strong>não tem vínculo
+                                oficial com a Prefeitura Municipal de Caxias do Sul ou com a Câmara Municipal</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+
+        <!-- ═══════════════════════════════════════════════════════════
+             SEÇÃO: SELO DE ACESSIBILIDADE FADERS — CAXIAS DO SUL
+             Fonte oficial: faders.rs.gov.br/selo-de-acessibilidade
+             Dados: Câmara de Vereadores de Caxias do Sul — Selo Bronze
+             ═══════════════════════════════════════════════════════════ -->
+        <section id="selo-faders" class="selo-section" aria-labelledby="selo-titulo">
+
+            <div class="selo-header">
+                <span class="selo-badge">FADERS · Governo do RS</span>
+                <h2 id="selo-titulo">Selo de Acessibilidade</h2>
+                <p class="selo-subtitulo">
+                    O <strong>Sistema Estadual do Selo de Acessibilidade</strong> da FADERS certifica
+                    estabelecimentos e espaços públicos do Rio Grande do Sul que promovem acessibilidade
+                    arquitetônica e urbanística conforme os três pilares da <strong>NBR&nbsp;9050/2020</strong>.
+                </p>
+
+                <!-- Destaque: status atual de Caxias do Sul -->
+                <div class="selo-destaque-caxias" role="note" aria-label="Status de Caxias do Sul no Programa Selo FADERS">
+                    <span class="destaque-icone" aria-hidden="true">📍</span>
+                    <div class="destaque-texto">
+                        <strong>Caxias do Sul já aderiu ao Programa Selo FADERS!</strong>
+                        <p>
+                            O município assinou o Termo de Adesão e a
+                            <strong>Câmara Municipal de Vereadores de Caxias do Sul</strong>
+                            é detentora do <strong>Selo Bronze</strong> — o primeiro reconhecimento
+                            formal do compromisso com a acessibilidade. A evolução para Prata e Ouro
+                            depende do avanço das políticas públicas municipais, incluindo a
+                            regulamentação da Credencial de Estacionamento Inclusivo.
+                        </p>
+                    </div>
+                </div>
+            </div><!-- /selo-header -->
+
+            <!-- Grid dos três níveis -->
+            <div class="selo-grid" role="list">
+
+                <!-- ── BRONZE ── -->
+                <article class="selo-card selo-bronze" role="listitem" aria-label="Selo Bronze FADERS de Acessibilidade">
+                    <div class="selo-icon-wrap">
+                        <div class="selo-circulo bronze" aria-hidden="true">
+                            <img src="img/bronze.png" alt="Selo Bronze" loading="lazy">
+                        </div>
+                        <span class="selo-status status-conquistado"
+                            aria-label="Câmara de Vereadores de Caxias do Sul já possui este selo">
+                            Câmara de Vereadores<br>Caxias do Sul ✓
+                        </span>
+                    </div>
+                    <div class="selo-conteudo">
+                        <h3 class="selo-titulo-card">Selo Bronze</h3>
+                        <p class="selo-nivel">Nível 1 — Comprometimento Inicial</p>
+                        <p class="selo-descricao">
+                            Concedido a estabelecimentos e órgãos que atendem os requisitos básicos
+                            de acessibilidade arquitetônica previstos na NBR&nbsp;9050/2020,
+                            demonstrando comprometimento com o desenho universal.
+                        </p>
+                        <ul class="selo-requisitos" aria-label="Requisitos do Selo Bronze">
+                            <li>Acessibilidade arquitetônica — entradas, rampas e circulação</li>
+                            <li>Vagas especiais de estacionamento sinalizadas conforme norma</li>
+                            <li>Conformidade com o Pilar 1 da NBR&nbsp;9050/2020</li>
+                            <li>Termo de Adesão municipal assinado com a FADERS</li>
+                        </ul>
+                        <div class="selo-tags">
+                            <span class="selo-tag">NBR 9050</span>
+                            <span class="selo-tag">Pilar 1</span>
+                            <span class="selo-tag">Acessibilidade Física</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ── PRATA ── -->
+                <article class="selo-card selo-prata" role="listitem" aria-label="Selo Prata FADERS de Acessibilidade">
+                    <div class="selo-icon-wrap">
+                        <div class="selo-circulo prata" aria-hidden="true">
+                            <img src="img/prata.png" alt="Selo Prata" loading="lazy">
+                        </div>
+                        <span class="selo-status status-proximo"
+                            aria-label="Próximo nível a ser conquistado por Caxias do Sul">
+                            Próximo nível<br>a conquistar
+                        </span>
+                    </div>
+                    <div class="selo-conteudo">
+                        <h3 class="selo-titulo-card">Selo Prata</h3>
+                        <p class="selo-nivel">Nível 2 — Acessibilidade em Processo</p>
+                        <p class="selo-descricao">
+                            Reconhece municípios e estabelecimentos que avançaram nos três pilares
+                            de acessibilidade da NBR&nbsp;9050/2020, incorporando comunicação
+                            acessível e atendimento inclusivo estruturado.
+                        </p>
+                        <ul class="selo-requisitos" aria-label="Requisitos do Selo Prata">
+                            <li>Todos os requisitos do Selo Bronze</li>
+                            <li>Acessibilidade comunicacional e informacional</li>
+                            <li>Atendimento prioritário com protocolo documentado</li>
+                            <li>Conformidade com o Pilar 2 da NBR&nbsp;9050/2020</li>
+                            <li>Plano municipal de acessibilidade em vigor</li>
+                        </ul>
+                        <div class="selo-tags">
+                            <span class="selo-tag">Pilar 2</span>
+                            <span class="selo-tag">Comunicação Inclusiva</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ── OURO ── -->
+                <article class="selo-card selo-ouro" role="listitem" aria-label="Selo Ouro FADERS de Acessibilidade">
+                    <div class="selo-icon-wrap">
+                        <div class="selo-circulo ouro" aria-hidden="true">
+                            <img src="img/ouro.png" alt="Selo Ouro" loading="lazy">
+                        </div>
+                        <span class="selo-status status-meta" aria-label="Meta de excelência para Caxias do Sul">
+                            Meta de<br>excelência
+                        </span>
+                    </div>
+                    <div class="selo-conteudo">
+                        <h3 class="selo-titulo-card">Selo Ouro</h3>
+                        <p class="selo-nivel">Nível 3 — Referência Estadual em Inclusão</p>
+                        <p class="selo-descricao">
+                            O mais alto reconhecimento do Sistema Estadual FADERS.
+                            Destinado a municípios que consolidaram os três pilares
+                            da NBR&nbsp;9050/2020 e promovem cultura de inclusão plena
+                            em políticas públicas, legislação e fiscalização.
+                        </p>
+                        <ul class="selo-requisitos" aria-label="Requisitos do Selo Ouro">
+                            <li>Todos os requisitos dos Selos Bronze e Prata</li>
+                            <li>Conformidade plena com os 3 pilares da NBR&nbsp;9050/2020</li>
+                            <li>Legislação municipal de acessibilidade consolidada</li>
+                            <li>Fiscalização ativa e canal de denúncia municipal funcional</li>
+                            <li>Credencial Inclusiva regulamentada e fiscalizada</li>
+                        </ul>
+                        <div class="selo-tags">
+                            <span class="selo-tag">3 Pilares NBR</span>
+                            <span class="selo-tag">Legislação</span>
+                            <span class="selo-tag">Excelência</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div><!-- /selo-grid -->
+
+            <!-- CTA — Evolução + Projeto de Lei -->
+            <div class="selo-cta" role="complementary" aria-label="Chamada para ação — evolução do Selo de Caxias do Sul">
+                <div class="selo-cta-texto">
+                    <strong>A evolução do Selo de Caxias do Sul começa com este Projeto de Lei.</strong>
+                    <p>
+                        A aprovação da legislação municipal da Credencial Inclusiva é um dos critérios
+                        para que o município avance do Selo Bronze em direção ao Prata e ao Ouro —
+                        fortalecendo os direitos de pessoas com deficiência e TEA em toda a cidade.
+                    </p>
+                </div>
+                <div class="selo-cta-botoes">
+                    <a href="https://faders.rs.gov.br/selo-de-acessibilidade-68dbe89fadfef" target="_blank"
+                        rel="noopener noreferrer" class="btn-selo btn-selo-secundario"
+                        aria-label="Acesse o Selo de Acessibilidade FADERS no site oficial do Governo do RS">
+                        Saiba mais — FADERS/RS ↗
+                    </a>
+                    <a href="#documentos" class="btn-selo btn-selo-primario"
+                        aria-label="Ver documentos do Projeto de Lei da Credencial Inclusiva">
+                        Ver Projeto de Lei
+                    </a>
+                </div>
+            </div>
+
+        </section>
+        <!-- /SEÇÃO SELO FADERS -->
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__grid">
+                <div>
+                    <div class="footer__logo">Portal da Credencial Inclusiva</div>
+                    <p class="footer__desc">Projeto de Extensão do CST em Segurança no Trânsito — Universidade Cruzeiro
+                        do Sul. Abril Azul 2026 — Caxias do Sul — RS.</p>
+                </div>
+                <div>
+                    <p class="footer__heading">Acadêmico</p>
+                    <ul class="footer__list">
+                        <li>Iohan Gonçalves</li>
+                        <li><a
+                            href="mailto:iohan.dalbao@cs.cruzeirodosul.edu.br">iohan.dalbao@cs.cruzeirodosul.edu.br</a>
+                        </li>
+                        <li><a href="https://wa.me/5554999415971" target="_blank" rel="noopener noreferrer">WhatsApp (54) 9
+                            99415971</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="footer__heading">Orientação</p>
+                    <ul class="footer__list">
+                        <li>Prof. Manuel Everaldo da Silva</li>
+                        <li>CST em Segurança no Trânsito</li>
+                        <li>Universidade Cruzeiro do Sul</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer__hr" />
+            <div class="footer__bottom">
+                <span>© 2026 Portal da Credencial Inclusiva — Projeto de Extensão Universitária — Sem vínculo oficial
+                    com a Prefeitura ou Câmara Municipal de Caxias do Sul.</span>
+                <div class="footer__ods">
+                    <span class="ods-pill" style="background:#4c9a2a">ODS 3</span>
+                    <span class="ods-pill" style="background:#c5192d">ODS 4</span>
+                    <span class="ods-pill" style="background:#3f7e44">ODS 13</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js" defer></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+        });
+    </script>
+</body>
+
+</html>
